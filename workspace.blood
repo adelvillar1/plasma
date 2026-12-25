@@ -18,6 +18,8 @@ Workspace {
         "golden",
         "maptile",
         "geocode",
+        "store",
+        "gauge",
         "_smoke"
     ]
 }
