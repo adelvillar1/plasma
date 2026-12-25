@@ -20,5 +20,6 @@ Index of canonical library repos. Each directory here is a self-contained, singl
 | `imaging` | imaging | L2 adapter (FFI/ImageIO) | png, ui | v0.1.0 | RGBA decode: PNG via png lib, JPEG/WebP via ImageIO C shim; pkg/ui ImageId upload-handle registry |
 | `ui3d` | ui3d | L2 adapter (ui types) | geom, micro3d, ui | v0.1.0 | converts micro3d screen tris/sprites/lines to pkg/ui TriInst preserving painter order (submission order == paint order, verified) |
 | `golden` | golden | L2 adapter (WindowHost) | png, ui | v0.1.0 | mean-diff metrics (matches skiesabove compare.py), thresholds/verdicts, JSON report, capture adapter |
+| `maptile` | maptile | L3 composite (FS, Process) | geom, geodesy, cache, tiles, png | v0.1.0 | slippy-map view model (fractional zoom viewport, world/screen transforms, pan, zoom-at-anchor, tile layout, pick lat/lon, zoom policy) + viewport tile loader (decoded png.Image tiles, missing/bad tracking); no antimeridian wrap |
 
-Root files: `workspace.blood` (member list), `package.lock` (locks pkg/ui v0.0.19 for the `ui`-based libs), `.gitignore`. `_smoke/` is a throwaway consumer package (not a repo) that links all 16 libraries and exercises one facade call per library (`blood test` in `_smoke/`).
+Root files: `workspace.blood` (member list), `package.lock` (locks pkg/ui v0.0.19 for the `ui`-based libs), `.gitignore`. `_smoke/` is a throwaway consumer package (not a repo) that links all 17 libraries and exercises one facade call per library (`blood test` in `_smoke/`).

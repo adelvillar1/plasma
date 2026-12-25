@@ -16,6 +16,7 @@ Workspace {
         "imaging",
         "ui3d",
         "golden",
+        "maptile",
         "_smoke"
     ]
 }
