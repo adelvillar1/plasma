@@ -1,0 +1,24 @@
+# Plasma — reusable Blood libraries
+
+Index of canonical library repos. Each directory here is a self-contained, single-homed git repo (tagged `v0.1.0`), consumed by `.Path` dep inside this workspace or `.Git { url, tag }` from outside. Blood workspace membership lives in `workspace.blood`.
+
+| Repo | Package | Layer | Deps | Status | Contract one-liner |
+|---|---|---|---|---|---|
+| `geom` | geom | L0 pure | — | v0.1.0 | f64 vec3/mat3/angle/rect math |
+| `cache` | cache | L2 adapter (Fs) | — | v0.1.0 | keyed disk cache: LRU, byte budget, TTL, atomic writes |
+| `net` | net | L2 adapter (Process) | — | v0.1.0 | bounded child-process curl HTTP GET with pure argv/classify/retry atoms |
+| `png` | png | L1 pure | — | v0.1.0 | PNG bytes -> RGBA8 decoder (8-bit RGB/RGBA, non-interlaced) |
+| `tz` | tz | L2 adapter (Fs, Process) | — | v0.1.0 | IANA zone offsets/abbreviations, wall-clock conversion, device zone |
+| `geodesy` | geodesy | L1 pure | geom | v0.1.0 | lat/lon, bbox, Web Mercator slippy addressing, metres/degrees |
+| `overlay` | overlay | L1 pure | geom | v0.1.0 | screen-space label declutter, box/point hit-test, click test |
+| `astro` | astro | L1 pure | geom | v0.1.0 | pure ephemeris: time scales, Kepler, frames, Sun/Moon/planets/topocentric, comets (injected), eclipses, B-V colour, sky_state |
+| `starcat` | starcat | L1 pure | — | v0.1.0 | packed int16 star-catalog codec (ra/dec/mag/bv quads), lossless encode/decode |
+| `micro3d` | micro3d | L1 pure | geom | v0.1.0 | no-GPU 3D: camera, project, near-clip, backface, flat shade, painter sort, mesh/sprite/line emit; bench 0.62 ms/frame at 20k tris (gate 16 ms) |
+| `osmgeo` | osmgeo | L1 pure | geom, geodesy | v0.1.0 | Overpass QL build/parse, height policy, rings, prism extrusion + roof triangulation (holes), road ribbons, tint |
+| `dem` | dem | L1 pure | geodesy, png | v0.1.0 | terrarium decode, elevation sampling, tile covering, horizon ray-march profile, curtain mesh |
+| `tiles` | tiles | L2 adapter (Process, Fs) | net, cache, geodesy | v0.1.0 | slippy tile fetch + cache policy, injectable TileSource, raw bytes out (no image format knowledge) |
+| `imaging` | imaging | L2 adapter (FFI/ImageIO) | png, ui | v0.1.0 | RGBA decode: PNG via png lib, JPEG/WebP via ImageIO C shim; pkg/ui ImageId upload-handle registry |
+| `ui3d` | ui3d | L2 adapter (ui types) | geom, micro3d, ui | v0.1.0 | converts micro3d screen tris/sprites/lines to pkg/ui TriInst preserving painter order (submission order == paint order, verified) |
+| `golden` | golden | L2 adapter (WindowHost) | png, ui | v0.1.0 | mean-diff metrics (matches skiesabove compare.py), thresholds/verdicts, JSON report, capture adapter |
+
+Root files: `workspace.blood` (member list), `package.lock` (locks pkg/ui v0.0.19 for the `ui`-based libs), `.gitignore`. `_smoke/` is a throwaway consumer package (not a repo) that links all 16 libraries and exercises one facade call per library (`blood test` in `_smoke/`).

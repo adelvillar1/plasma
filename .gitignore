@@ -1,0 +1,23 @@
+# Plasma root tracks only the workspace manifest, lock, catalog and this file.
+# Each library is its own git repo (single-homed), consumed by .Path dep inside
+# the workspace or .Git { url, tag } from outside.
+.blood/
+_probe/
+_probe2/
+_smoke/
+geom/
+cache/
+net/
+png/
+tz/
+geodesy/
+overlay/
+astro/
+starcat/
+micro3d/
+osmgeo/
+dem/
+tiles/
+imaging/
+ui3d/
+golden/

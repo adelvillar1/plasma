@@ -1,0 +1,21 @@
+Workspace {
+    members: [
+        "geom",
+        "cache",
+        "net",
+        "png",
+        "tz",
+        "geodesy",
+        "overlay",
+        "astro",
+        "starcat",
+        "micro3d",
+        "osmgeo",
+        "dem",
+        "tiles",
+        "imaging",
+        "ui3d",
+        "golden",
+        "_smoke"
+    ]
+}
