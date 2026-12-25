@@ -1,6 +1,6 @@
 # Plasma — reusable Blood libraries
 
-Index of canonical library repos. Each directory here is a self-contained, single-homed git repo (tagged `v0.1.0`), consumed by `.Path` dep inside this workspace or `.Git { url, tag }` from outside. Blood workspace membership lives in `workspace.blood`.
+Index of canonical library repos. Each directory here is a self-contained, single-homed git repo (tagged `v0.1.0`), consumed by `.Path`/name dep inside this workspace, or by app workspaces that add the repo as a pinned git submodule (a `.Git` dep cannot resolve one-repo-per-library sibling deps). Blood workspace membership lives in `workspace.blood`.
 
 | Repo | Package | Layer | Deps | Status | Contract one-liner |
 |---|---|---|---|---|---|
