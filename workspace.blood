@@ -17,6 +17,7 @@ Workspace {
         "ui3d",
         "golden",
         "maptile",
+        "geocode",
         "_smoke"
     ]
 }
