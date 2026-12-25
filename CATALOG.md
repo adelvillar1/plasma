@@ -7,7 +7,7 @@ Index of canonical library repos. Each directory here is a self-contained, singl
 | `geom` | geom | L0 pure | — | v0.1.0 | f64 vec3/mat3/angle/rect math |
 | `cache` | cache | L2 adapter (Fs) | — | v0.1.0 | keyed disk cache: LRU, byte budget, TTL, atomic writes |
 | `net` | net | L2 adapter (Process) | — | v0.1.0 | bounded child-process curl HTTP GET with pure argv/classify/retry atoms |
-| `png` | png | L1 pure | — | v0.1.0 | PNG bytes -> RGBA8 decoder (8-bit RGB/RGBA, non-interlaced) |
+| `png` | png | L1 pure | — | v0.2.0 | PNG bytes -> RGBA8 decoder (colour types 0/2/3/4/6, sub-byte depths, tRNS for 0/2/3; 16-bit/interlaced typed failures) |
 | `tz` | tz | L2 adapter (Fs, Process) | — | v0.1.0 | IANA zone offsets/abbreviations, wall-clock conversion, device zone |
 | `geodesy` | geodesy | L1 pure | geom | v0.1.0 | lat/lon, bbox, Web Mercator slippy addressing, metres/degrees |
 | `overlay` | overlay | L1 pure | geom | v0.1.0 | screen-space label declutter, box/point hit-test, click test |
@@ -20,6 +20,6 @@ Index of canonical library repos. Each directory here is a self-contained, singl
 | `imaging` | imaging | L2 adapter (FFI/ImageIO) | png, ui | v0.1.0 | RGBA decode: PNG via png lib, JPEG/WebP via ImageIO C shim; pkg/ui ImageId upload-handle registry |
 | `ui3d` | ui3d | L2 adapter (ui types) | geom, micro3d, ui | v0.1.0 | converts micro3d screen tris/sprites/lines to pkg/ui TriInst preserving painter order (submission order == paint order, verified) |
 | `golden` | golden | L2 adapter (WindowHost) | png, ui | v0.1.0 | mean-diff metrics (matches skiesabove compare.py), thresholds/verdicts, JSON report, capture adapter |
-| `maptile` | maptile | L3 composite (FS, Process) | geom, geodesy, cache, tiles, png | v0.1.0 | slippy-map view model (fractional zoom viewport, world/screen transforms, pan, zoom-at-anchor, tile layout, pick lat/lon, zoom policy) + viewport tile loader (decoded png.Image tiles, missing/bad tracking); no antimeridian wrap |
+| `maptile` | maptile | L3 composite (FS, Process) | geom, geodesy, cache, tiles, png | v0.2.0 | slippy-map view model (fractional zoom viewport, world/screen transforms, pan, zoom-at-anchor/with policy, antimeridian-wrapped tile layout + capped layout, pick lat/lon, split visible bounds) + viewport tile loader (decoded png.Image tiles, missing/bad tracking, corrupt-cache eviction); known issues in `maptile/docs/known-issues.md` |
 
 Root files: `workspace.blood` (member list), `package.lock` (locks pkg/ui v0.0.19 for the `ui`-based libs), `.gitignore`. `_smoke/` is a throwaway consumer package (not a repo) that links all 17 libraries and exercises one facade call per library (`blood test` in `_smoke/`).
