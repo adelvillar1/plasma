@@ -13,12 +13,12 @@ Index of canonical library repos. Each directory here is a self-contained, singl
 | `overlay` | overlay | L1 pure | geom | v0.1.0 | screen-space label declutter, box/point hit-test, click test |
 | `astro` | astro | L1 pure | geom | v0.1.0 | pure ephemeris: time scales, Kepler, frames, Sun/Moon/planets/topocentric, comets (injected), eclipses, B-V colour, sky_state |
 | `starcat` | starcat | L1 pure | — | v0.1.0 | packed int16 star-catalog codec (ra/dec/mag/bv quads), lossless encode/decode |
-| `micro3d` | micro3d | L1 pure | geom | v0.1.0 | no-GPU 3D: camera, project, near-clip, backface, flat shade, painter sort, mesh/sprite/line emit; bench 0.62 ms/frame at 20k tris (gate 16 ms) |
+| `micro3d` | micro3d | L1 pure | geom | v0.2.0 | no-GPU 3D: camera, project, near-clip, backface, flat shade, painter sort, mesh/sprite/line emit, unlit/emissive meshes (`Frame.set_unlit` — byte-exact inks); bench 0.57 ms/frame at 20k tris (gate 16 ms) |
 | `osmgeo` | osmgeo | L1 pure | geom, geodesy | v0.1.0 | Overpass QL build/parse, height policy, rings, prism extrusion + roof triangulation (holes), road ribbons, tint |
 | `dem` | dem | L1 pure | geodesy, png | v0.1.0 | terrarium decode, elevation sampling, tile covering, horizon ray-march profile, curtain mesh |
 | `tiles` | tiles | L2 adapter (Process, Fs) | net, cache, geodesy | v0.1.0 | slippy tile fetch + cache policy, injectable TileSource, raw bytes out (no image format knowledge) |
 | `imaging` | imaging | L2 adapter (FFI/ImageIO) | png, ui | v0.1.0 | RGBA decode: PNG via png lib, JPEG/WebP via ImageIO C shim; pkg/ui ImageId upload-handle registry |
-| `ui3d` | ui3d | L2 adapter (ui types) | geom, micro3d, ui | v0.1.0 | converts micro3d screen tris/sprites/lines to pkg/ui TriInst preserving painter order (submission order == paint order, verified) |
+| `ui3d` | ui3d | L2 adapter (ui types) | geom, micro3d, ui | v0.2.0 | converts micro3d screen tris/sprites/lines to pkg/ui TriInst preserving painter order (submission order == paint order, verified); `mesh_to_inst`/`convert_mesh_tris` apply `MESH_SHARP_FLAGS` to kill AA hairline seams on shared mesh edges |
 | `golden` | golden | L2 adapter (WindowHost) | png, ui | v0.1.0 | mean-diff metrics (matches skiesabove compare.py), thresholds/verdicts, JSON report, capture adapter |
 | `maptile` | maptile | L3 composite (FS, Process) | geom, geodesy, cache, tiles, png | v0.2.0 | slippy-map view model (fractional zoom viewport, world/screen transforms, pan, zoom-at-anchor/with policy, antimeridian-wrapped tile layout + capped layout, pick lat/lon, split visible bounds) + viewport tile loader (decoded png.Image tiles, missing/bad tracking, corrupt-cache eviction); known issues in `maptile/docs/known-issues.md` |
 
