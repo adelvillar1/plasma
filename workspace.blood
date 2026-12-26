@@ -23,6 +23,8 @@ Workspace {
         "gpu3d",
         "showcase",
         "viewcard",
+        "flora",
+        "facade",
         "_smoke"
     ]
 }
