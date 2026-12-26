@@ -4,10 +4,10 @@ Index of canonical library repos. Each directory here is a self-contained, singl
 
 | Repo | Package | Layer | Deps | Status | Contract one-liner |
 |---|---|---|---|---|---|
-| `geom` | geom | L0 pure | — | v0.1.0 | f64 vec3/mat3/angle/rect math |
+| `geom` | geom | L0 pure | — | v0.2.0 | f64 vec3/mat3/angle/rect math + f32 `Mat4` (column-major, translation/scale/rotations, look_at, perspective (Metal clip z [0,1]) / perspective_gl, mul, transform_point/dir, transpose, inverse, normal_matrix) |
 | `cache` | cache | L2 adapter (Fs) | — | v0.1.0 | keyed disk cache: LRU, byte budget, TTL, atomic writes |
 | `net` | net | L2 adapter (Process) | — | v0.1.0 | bounded child-process curl HTTP GET with pure argv/classify/retry atoms |
-| `png` | png | L1 pure | — | v0.2.0 | PNG bytes -> RGBA8 decoder (colour types 0/2/3/4/6, sub-byte depths, tRNS for 0/2/3; 16-bit/interlaced typed failures) |
+| `png` | png | L1 pure | — | v0.3.0 | PNG <-> RGBA8: decoder (colour types 0/2/3/4/6, sub-byte depths, tRNS for 0/2/3; 16-bit/interlaced typed failures) + deterministic `encode` (8-bit RGBA, zlib, CRC-32, IEND) |
 | `tz` | tz | L2 adapter (Fs, Process) | — | v0.2.0 | IANA zone offsets/abbreviations, wall-clock conversion, device zone; `ZoneMoment`/`moment` single-spawn offset+abbr |
 | `geodesy` | geodesy | L1 pure | geom | v0.1.0 | lat/lon, bbox, Web Mercator slippy addressing, metres/degrees |
 | `overlay` | overlay | L1 pure | geom | v0.1.0 | screen-space label declutter, box/point hit-test, click test |
