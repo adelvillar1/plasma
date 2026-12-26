@@ -8,7 +8,7 @@ Index of canonical library repos. Each directory here is a self-contained, singl
 | `cache` | cache | L2 adapter (Fs) | — | v0.1.0 | keyed disk cache: LRU, byte budget, TTL, atomic writes |
 | `net` | net | L2 adapter (Process) | — | v0.1.0 | bounded child-process curl HTTP GET with pure argv/classify/retry atoms |
 | `png` | png | L1 pure | — | v0.2.0 | PNG bytes -> RGBA8 decoder (colour types 0/2/3/4/6, sub-byte depths, tRNS for 0/2/3; 16-bit/interlaced typed failures) |
-| `tz` | tz | L2 adapter (Fs, Process) | — | v0.1.0 | IANA zone offsets/abbreviations, wall-clock conversion, device zone |
+| `tz` | tz | L2 adapter (Fs, Process) | — | v0.2.0 | IANA zone offsets/abbreviations, wall-clock conversion, device zone; `ZoneMoment`/`moment` single-spawn offset+abbr |
 | `geodesy` | geodesy | L1 pure | geom | v0.1.0 | lat/lon, bbox, Web Mercator slippy addressing, metres/degrees |
 | `overlay` | overlay | L1 pure | geom | v0.1.0 | screen-space label declutter, box/point hit-test, click test |
 | `astro` | astro | L1 pure | geom | v0.1.0 | pure ephemeris: time scales, Kepler, frames, Sun/Moon/planets/topocentric, comets (injected), eclipses, B-V colour, sky_state |
@@ -21,7 +21,7 @@ Index of canonical library repos. Each directory here is a self-contained, singl
 | `ui3d` | ui3d | L2 adapter (ui types) | geom, micro3d, ui | v0.2.0 | converts micro3d screen tris/sprites/lines to pkg/ui TriInst preserving painter order (submission order == paint order, verified); `mesh_to_inst`/`convert_mesh_tris` apply `MESH_SHARP_FLAGS` to kill AA hairline seams on shared mesh edges |
 | `golden` | golden | L2 adapter (WindowHost) | png, ui | v0.1.0 | mean-diff metrics (matches skiesabove compare.py), thresholds/verdicts, JSON report, capture adapter |
 | `maptile` | maptile | L3 composite (FS, Process) | geom, geodesy, cache, tiles, png | v0.2.0 | slippy-map view model (fractional zoom viewport, world/screen transforms, pan, zoom-at-anchor/with policy, antimeridian-wrapped tile layout + capped layout, pick lat/lon, split visible bounds) + viewport tile loader (decoded png.Image tiles, missing/bad tracking, corrupt-cache eviction); known issues in `maptile/docs/known-issues.md` |
-| `geocode` | geocode | L2 adapter (Process, cache) | net, cache | v0.1.0 | OpenStreetMap Nominatim place search/reverse client: pure URL/UA/request builders, jsonv2 parsers, `net` client with injectable transport + cache-first search |
+| `geocode` | geocode | L2 adapter (Process, cache) | net, cache | v0.2.0 | OpenStreetMap Nominatim place search/reverse client (pure URL/UA/request builders, jsonv2 parsers, `net` client with injectable transport + cache-first search) plus keyless ipwho.is IP-location (`ip_locate_url*`/`ip_locate_request`/`parse_ip_locate`/`ip_locate_fetch`/`ip_locate`) |
 | `store` | store | L2 adapter (Fs, Env) | — | v0.1.0 | macOS app-support/cache path helpers + atomic small text/JSON document store (read/write_atomic/remove/exists) with typed errors |
 | `gauge` | gauge | L1 pure | geom | v0.1.0 | pure 2D instrument geometry: compass dial (ring/ticks/cardinal labels/needle) and linear scale strip (baseline/ticks/labels/marker) as neutral stroke/poly/text primitives |
 
