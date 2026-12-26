@@ -21,6 +21,8 @@ Workspace {
         "store",
         "gauge",
         "gpu3d",
+        "showcase",
+        "viewcard",
         "_smoke"
     ]
 }
