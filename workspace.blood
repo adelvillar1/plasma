@@ -26,6 +26,7 @@ Workspace {
         "flora",
         "facade",
         "terrain",
+        "streetscape",
         "_smoke"
     ]
 }
