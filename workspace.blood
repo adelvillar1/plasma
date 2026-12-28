@@ -28,6 +28,7 @@ Workspace {
         "terrain",
         "streetscape",
         "typology",
+        "weather",
         "_smoke"
     ]
 }
