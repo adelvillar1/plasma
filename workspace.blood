@@ -29,6 +29,7 @@ Workspace {
         "streetscape",
         "typology",
         "weather",
+        "texbake",
         "_smoke"
     ]
 }
