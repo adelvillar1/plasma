@@ -35,6 +35,7 @@ Workspace {
         "fsmeta",
         "appupdate",
         "texbake",
+        "landmark",
         "_smoke"
     ]
 }
