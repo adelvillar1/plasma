@@ -16,6 +16,7 @@ Workspace {
         "imaging",
         "ui3d",
         "golden",
+        "vectile",
         "maptile",
         "geocode",
         "store",
