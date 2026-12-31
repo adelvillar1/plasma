@@ -36,6 +36,8 @@ Workspace {
         "appupdate",
         "texbake",
         "landmark",
+        "water",
+        "traffic",
         "_smoke"
     ]
 }
