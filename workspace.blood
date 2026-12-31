@@ -29,6 +29,10 @@ Workspace {
         "streetscape",
         "typology",
         "weather",
+        "keyring",
+        "macproc",
+        "fsmeta",
+        "appupdate",
         "texbake",
         "_smoke"
     ]
