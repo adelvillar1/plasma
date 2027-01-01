@@ -1,8 +1,9 @@
 # Plasma — reusable Blood libraries
 
 Plasma is a set of reusable [Blood](https://blood-lang.dev) libraries: pure
-math and astronomy, imaging, terrain, flora, facade, UI and Metal GPU
-libraries, plus adapter layers over `std.sys` and `pkg/ui`.
+math and astronomy, imaging, terrain, water, flora, facade, hero landmarks
+(`plasma-landmark`), traffic, weather, UI and Metal GPU libraries, plus adapter
+layers over `std.sys` and `pkg/ui`.
 
 This repository is the workspace root: `workspace.blood` (member list),
 `package.lock` (dependency lock), `CATALOG.md` (library index with versions,
